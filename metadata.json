@@ -1,0 +1,10 @@
+{
+  "name": "Pick My Laundry",
+  "description": "Clean, fresh, and professional laundry, dry cleaning, steam ironing, and free 5 km pickup & delivery by Pick My Laundry.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

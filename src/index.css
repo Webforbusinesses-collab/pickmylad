@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #06183d;
+  --color-navy-900: #08245b;
+  --color-electric-600: #0077cc;
+  --color-electric-500: #0ea5e9;
+  --color-cyan-400: #22d3ee;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth GPU-composited rotating border light */
+@keyframes orbit-light {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes text-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes subtle-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.015);
+  }
+}
+
+.animated-border-track {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.animated-border-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    #0284c7 0deg,
+    #22d3ee 45deg,
+    #ffffff 78deg,
+    #38bdf8 115deg,
+    #0369a1 180deg,
+    #0ea5e9 225deg,
+    #ffffff 262deg,
+    #06b6d4 300deg,
+    #0284c7 360deg
+  );
+  animation: orbit-light 5.5s linear infinite;
+  will-change: transform;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.animated-border-beam-fast {
+  animation-duration: 4.2s;
+}
+
+.animated-border-beam-hover {
+  opacity: 0.35;
+  transition: opacity 250ms ease;
+}
+
+.group:hover .animated-border-beam-hover,
+.group:focus-within .animated-border-beam-hover {
+  opacity: 1;
+}
+
+.five-km-shine {
+  background-image: linear-gradient(
+    110deg,
+    #08245b 0%,
+    #0284c7 30%,
+    #22d3ee 48%,
+    #ffffff 52%,
+    #0ea5e9 58%,
+    #08245b 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shine 4s ease-in-out infinite;
+}
+
+.pickup-aura-glow {
+  animation: subtle-glow-pulse 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-border-beam,
+  .animated-border-beam-fast,
+  .five-km-shine,
+  .pickup-aura-glow {
+    animation: none;
+  }
+}
